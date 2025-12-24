@@ -1,63 +1,47 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const submitForm = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
+      toast.success("Welcome back!");
       navigate("/");
-    } catch (err) {
-      setError("Invalid email or password");
+    } catch {
+      toast.error("Invalid credentials");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Login</h2>
-        <form onSubmit={submitForm} className="space-y-5">
-          <div>
-            <input
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              type="email"
-              autoComplete="email"
-              required
-            />
-          </div>
-          <div>
-            <input
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700 transition duration-200"
-          >
-            Login
-          </button>
-        </form>
-        {error && (
-          <p className="mt-4 text-center text-sm text-red-600 font-medium">{error}</p>
-        )}
-      </div>
+    <div className="auth-bg">
+      <form onSubmit={submit} className="auth-card">
+        <h1 className="auth-title">Login</h1>
+
+        <input className="auth-input" placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
+        <input className="auth-input" type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
+
+        <button className="auth-btn" disabled={loading}>
+          {loading ? "Logging in..." : "Login"}
+        </button>
+
+        <div className="flex justify-between text-sm">
+          <Link to="/forgot-password">Forgot password?</Link>
+          <Link to="/signup">Sign up</Link>
+        </div>
+      </form>
     </div>
   );
 }

@@ -1,3 +1,51 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.auth-bg {
+  @apply min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4;
+}
+
+.auth-card {
+  @apply w-full max-w-md bg-white rounded-2xl shadow-xl p-8 space-y-5;
+}
+
+.auth-title {
+  @apply text-3xl font-bold text-center;
+}
+
+.auth-input {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none;
+}
+
+.auth-btn {
+  @apply w-full py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-60;
+}
+
+.auth-error {
+  @apply text-center text-red-600 text-sm;
+}
+
+.auth-footer {
+  @apply text-center text-sm;
+}
+
+.pwd-toggle {
+  @apply absolute right-3 top-2.5 text-sm text-blue-600;
+}
+
+.dashboard-header {
+  @apply bg-white p-4 rounded-xl shadow flex justify-between items-center;
+}
+
+.logout-btn {
+  @apply bg-red-500 text-white px-4 py-1 rounded-lg hover:bg-red-600;
+}
+
+.dashboard-grid {
+  @apply mt-8 grid gap-6 sm:grid-cols-2;
+}
+
+.dashboard-card {
+  @apply bg-white p-6 rounded-xl shadow;
+}
