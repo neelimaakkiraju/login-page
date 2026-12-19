@@ -24,7 +24,7 @@ export default function AppShell({ children }) {
   };
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#F4F8F9] dark:bg-ink-900" data-version={version}>
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#F7F7FD] dark:bg-ink-900" data-version={version}>
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[28rem] w-[28rem] animate-drift rounded-full bg-brand-100/70 blur-3xl dark:bg-brand-500/10" />
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow dark:focus:bg-slate-800">
         Skip to content

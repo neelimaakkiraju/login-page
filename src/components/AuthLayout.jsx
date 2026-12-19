@@ -20,7 +20,7 @@ function BrandPanel() {
   return (
     <aside
       aria-hidden="true"
-      className="relative hidden overflow-hidden bg-gradient-to-br from-brand-500 via-brand-700 to-ink p-12 text-white lg:flex lg:flex-col lg:justify-between"
+      className="relative hidden overflow-hidden bg-gradient-to-br from-brand-400 via-brand-500 to-accent-400 p-12 text-white lg:flex lg:flex-col lg:justify-between"
     >
       <div className="absolute -right-24 -top-24 h-96 w-96 animate-drift rounded-full bg-brand-300/30 blur-3xl" />
       <div className="absolute -bottom-32 -left-20 h-96 w-96 animate-drift rounded-full bg-accent-400/25 blur-3xl [animation-delay:-8s]" />
@@ -36,7 +36,7 @@ function BrandPanel() {
       {/* Orbiting shield illustration */}
       <div className="relative mx-auto my-10 grid h-64 w-64 place-items-center">
         <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-white/25">
-          <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full bg-brand-200 shadow-[0_0_18px_rgba(175,228,232,.9)]" />
+          <span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full bg-brand-200 shadow-[0_0_18px_rgba(207,211,254,.9)]" />
           <span className="absolute -bottom-1.5 left-1/4 h-3 w-3 rounded-full bg-accent-300" />
         </div>
         <div className="absolute inset-10 rounded-full border border-white/15" />
@@ -79,7 +79,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
         <div className="absolute right-4 top-4"><ThemeToggle /></div>
         <main className="auth-card relative animate-fade-up" aria-labelledby="auth-title">
           <div>
-            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-[0_10px_24px_-10px_rgba(31,138,149,.9)]" aria-hidden="true">
+            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-[0_10px_24px_-10px_rgba(98,96,211,.9)]" aria-hidden="true">
               <LockMark className="h-6 w-6" />
             </div>
             <h1 id="auth-title" className="auth-title">{title}</h1>
