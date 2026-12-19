@@ -4,7 +4,7 @@ export default function Avatar({ name, email, size = "md" }) {
   return (
     <div
       aria-hidden="true"
-      className={`${dims} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 font-bold text-white shadow`}
+      className={`${dims} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-600 font-bold text-white shadow`}
     >
       {initial}
     </div>

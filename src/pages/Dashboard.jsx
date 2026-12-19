@@ -19,7 +19,7 @@ function formatDate(value) {
 function Stat({ label, children }) {
   return (
     <div className="dash-card">
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</h2>
+      <h2 className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</h2>
       <div className="mt-2 text-lg font-semibold text-slate-900 dark:text-white">{children}</div>
     </div>
   );
@@ -47,7 +47,7 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Welcome back{firstName ? `, ${firstName}` : ""} 👋</h1>
+      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Welcome back{firstName ? `, ${firstName}` : ""} 👋</h1>
       <p className="mt-1 text-slate-600 dark:text-slate-400">Here&apos;s a summary of your account.</p>
 
       <section aria-label="Account summary" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
