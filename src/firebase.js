@@ -1,6 +1,5 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -11,7 +10,12 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+// Without these values Firebase throws a cryptic error at import time. Detect it so the
+// app can show a clear setup screen instead of a blank page.
+export const missingConfigKeys = Object.entries(firebaseConfig)
+  .filter(([, value]) => !value)
+  .map(([key]) => key);
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+export const isFirebaseConfigured = missingConfigKeys.length === 0;
+
+export const auth = isFirebaseConfigured ? getAuth(initializeApp(firebaseConfig)) : null;

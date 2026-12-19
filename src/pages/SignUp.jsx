@@ -1,41 +1,78 @@
 import { useState } from "react";
 import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
-import { auth } from "../firebase";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { auth } from "../firebase";
+import AuthLayout from "../components/AuthLayout";
+import Field from "../components/Field";
+import { validateEmail, validatePassword, passwordStrength } from "../utils/validation";
+import { friendlyAuthError } from "../utils/authErrors";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
-export default function Signup() {
+const BAR_COLORS = ["bg-slate-300", "bg-red-500", "bg-amber-500", "bg-lime-500", "bg-emerald-500"];
+
+export default function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+  const strength = passwordStrength(password);
+  useDocumentTitle("Create account");
 
-  const signup = async () => {
+  const submit = async (e) => {
+    e.preventDefault();
+    const found = {
+      email: validateEmail(email),
+      password: validatePassword(password),
+      confirm: confirm !== password ? "Passwords don't match." : "",
+    };
+    setErrors(found);
+    setFormError("");
+    if (found.email || found.password || found.confirm) return;
+
     setLoading(true);
     try {
-      const userCred = await createUserWithEmailAndPassword(auth, email, password);
-      await sendEmailVerification(userCred.user);
-      toast.success("Verification email sent");
-      navigate("/login");
+      const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      try {
+        await sendEmailVerification(cred.user);
+        toast.success("Account created — check your inbox to verify your email");
+      } catch {
+        toast("Account created, but we couldn't send the verification email. You can resend it next.");
+      }
+      // The new user is signed in; PublicOnlyRoute sends them to the verify-email screen.
     } catch (err) {
-      toast.error(err.message.replace("Firebase:", ""));
+      setFormError(friendlyAuthError(err));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="auth-bg">
-      <div className="auth-card">
-        <h1 className="auth-title">Create Account</h1>
-
-        <input className="auth-input" placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
-        <input className="auth-input" type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
-
-        <button onClick={signup} className="auth-btn" disabled={loading}>
-          {loading ? "Creating..." : "Sign Up"}
-        </button>
-      </div>
-    </div>
+    <AuthLayout
+      title="Create your account"
+      subtitle="It takes less than a minute"
+      footer={<>Already have an account? <Link to="/login" className="link">Log in</Link></>}
+    >
+      <form onSubmit={submit} noValidate className="space-y-4">
+        {formError && <p role="alert" className="auth-error">{formError}</p>}
+        <Field label="Email" type="email" name="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} autoFocus />
+        <Field label="Password" type="password" name="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password} hint="At least 8 characters.">
+          {password && (
+            <div className="mt-2" aria-live="polite">
+              <div className="flex gap-1" aria-hidden="true">
+                {[1, 2, 3, 4].map((n) => (
+                  <span key={n} className={`h-1.5 flex-1 rounded-full transition-colors ${strength.score >= n ? BAR_COLORS[strength.score] : "bg-slate-200 dark:bg-slate-700"}`} />
+                ))}
+              </div>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Strength: {strength.label}</p>
+            </div>
+          )}
+        </Field>
+        <Field label="Confirm password" type="password" name="confirm" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} error={errors.confirm} />
+        <button type="submit" className="btn-primary" disabled={loading}>{loading ? "Creating account…" : "Create account"}</button>
+      </form>
+    </AuthLayout>
   );
 }

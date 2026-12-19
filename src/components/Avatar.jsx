@@ -1,8 +1,11 @@
-export default function Avatar({ name, email }) {
-  const initial = name?.charAt(0) || email?.charAt(0);
-
+export default function Avatar({ name, email, size = "md" }) {
+  const initial = (name?.trim()?.charAt(0) || email?.charAt(0) || "?").toUpperCase();
+  const dims = size === "lg" ? "h-16 w-16 text-2xl" : "h-10 w-10 text-base";
   return (
-    <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold uppercase">
+    <div
+      aria-hidden="true"
+      className={`${dims} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 font-bold text-white shadow`}
+    >
       {initial}
     </div>
   );

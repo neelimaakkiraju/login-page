@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# Auth Starter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-style email/password authentication starter: **React 19 + Vite + Firebase Auth + Tailwind CSS**.
+Sign up, verify your email, log in, reset your password, and manage a profile — all behind protected routes, with a dark mode and full keyboard / screen-reader support.
 
-Currently, two official plugins are available:
+**Live demo:** https://authentication-setup.netlify.app/login
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Log in | Dark mode | Dashboard |
+| --- | --- | --- |
+| ![Login](docs/login.png) | ![Login, dark](docs/login-dark.png) | ![Dashboard](docs/dashboard.png) |
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Sign up with email verification** — a verification email is sent on sign-up. Unverified users are held on a *Verify your email* screen with *Resend* (30 s cooldown), *I've verified my email* and *Use a different account*. The app also re-checks when you return to the tab.
+- **Log in / log out** with clear, human error messages (wrong credentials, too many attempts, network problems) mapped from Firebase error codes.
+- **Forgot password** — never reveals whether an account exists for an address.
+- **Protected routes** that remember where you were headed and send you back after logging in; signed-in users are kept away from the auth pages.
+- **Dashboard & profile** — account status, sign-in method, member-since / last sign-in, send a password-reset link, edit your display name (the header updates instantly).
+- **Dark mode** that follows your OS by default, can be toggled, is remembered, and doesn't flash on load.
+- **Accessible forms** — real `<label>`s, inline errors tied to inputs (`aria-describedby`), show/hide password, password strength meter, correct `autocomplete` values, skip link, focus rings, reduced-motion support.
+- **Helpful setup** — if Firebase isn't configured the app explains exactly which variables are missing instead of showing a blank page.
+- **Fast** — route-level code splitting and no unused Firebase modules.
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Create a Firebase project and enable **Authentication → Sign-in method → Email/Password**.
+2. Register a Web app and copy its config.
+3. Copy `.env.example` to `.env.local` and fill it in:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   ```bash
+   cp .env.example .env.local
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+4. Install and run:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```bash
+   npm install
+   npm run dev        # http://localhost:5173
+   npm test           # unit + component tests (Vitest, Testing Library)
+   npm run lint
+   npm run build
+   ```
+
+When deploying (e.g. Netlify), add the same `VITE_FIREBASE_*` variables to the host's environment settings, and add your deployed domain under **Authentication → Settings → Authorized domains**. `public/_redirects` makes client-side routes work on refresh.
+
+> Firebase web config values identify your project and are not secrets — access is controlled by Firebase security rules and authorised domains. `.env*` files are still git-ignored.
+
+## Project structure
+
+```
+src/
+  components/   AuthLayout, AppShell, Field, VerifyEmail, ProtectedRoute, PublicOnlyRoute, ThemeToggle, …
+  context/      AuthProvider + useAuth (single onAuthStateChanged subscription)
+  hooks/        useTheme, useDocumentTitle
+  pages/        Login, SignUp, ForgotPassword, Dashboard, Profile, NotFound
+  utils/        validation (+ password strength), authErrors (Firebase code → message)
+  test/         auth-flow tests with Firebase mocked
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+React 19 · React Router 7 · Firebase Auth · Tailwind CSS 3 (class-based dark mode) · react-hot-toast · Vite 7 · Vitest + Testing Library · ESLint 9
